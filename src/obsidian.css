@@ -1,0 +1,21 @@
+.obsidian-settings {
+  border-top: 1px solid #e1e6e2;
+  margin-top: 18px;
+  padding-top: 6px;
+  overflow-wrap: anywhere;
+}
+.settings.obsidian-settings label:has(input[type='checkbox']) {
+  justify-content: flex-start;
+}
+.obsidian-settings pre {
+  max-height: 140px;
+  overflow: auto;
+  border-radius: 8px;
+  background: #f3f6f4;
+  padding: 12px;
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+.obsidian-settings [role='alert'] {
+  color: #9d332c;
+}

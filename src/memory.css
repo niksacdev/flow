@@ -1,0 +1,165 @@
+.settingnav:has(> button:nth-child(5)) {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.command-memory {
+  color: var(--ink);
+  font-size: 13px;
+}
+.command-memory h3,
+.command-memory .memory-heading,
+.command-memory .memory-actions,
+.command-memory .memory-status,
+.command-memory .memory-warning,
+.command-memory .memory-privacy,
+.command-memory li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.command-memory h3 {
+  font-size: 15px;
+  font-weight: 620;
+  margin: 0;
+}
+.command-memory h3 svg,
+.command-memory .memory-privacy svg {
+  color: var(--green);
+}
+.command-memory small {
+  color: #59665e;
+}
+.command-memory p {
+  margin: 7px 0 16px;
+  color: #58665d;
+}
+.command-memory form {
+  border: 1px solid #e1e6df;
+  background: var(--back);
+  border-radius: 11px;
+  padding: 15px;
+}
+.command-memory .memory-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 12px;
+}
+.command-memory label {
+  display: block;
+  font-weight: 550;
+  font-size: 12px;
+}
+.command-memory .field {
+  display: block;
+  border-radius: 7px;
+  background: white;
+  padding: 8px 9px;
+  height: 38px;
+  margin-top: 5px;
+  font-size: 13px;
+  font-weight: 430;
+}
+.command-memory select:focus-visible {
+  outline: 2px solid #379f88;
+  outline-offset: 1px;
+}
+.command-memory .memory-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-top: 13px;
+}
+.command-memory .memory-actions small {
+  margin-right: auto;
+}
+.command-memory .memory-examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+}
+.command-memory .memory-examples button {
+  color: #225f4a;
+  background: #edf5ef;
+  font-size: 12px;
+  padding: 6px 9px;
+}
+.command-memory .memory-status {
+  color: var(--green);
+}
+.command-memory .memory-status:not(:empty),
+.command-memory [role='alert'] {
+  margin-top: 10px;
+}
+.command-memory .memory-heading {
+  margin-top: 19px;
+  justify-content: space-between;
+}
+.command-memory .memory-heading strong,
+.command-memory li b {
+  font-weight: 570;
+}
+.command-memory ul {
+  list-style: none;
+  margin: 6px 0;
+  padding: 0;
+}
+.command-memory li {
+  padding: 11px 0;
+  border-top: 1px solid var(--edge);
+}
+.command-memory li div {
+  min-width: 0;
+  flex: 1;
+}
+.command-memory li small {
+  display: block;
+}
+.command-memory .memory-warning {
+  flex-wrap: wrap;
+  padding: 10px;
+  border-radius: 8px;
+  background: #fef5ee;
+}
+.command-memory .memory-warning span {
+  flex: 1;
+  min-width: 160px;
+}
+.command-memory .memory-forget,
+.command-memory [role='alert'] {
+  color: #934f36;
+}
+.command-memory .memory-privacy {
+  align-items: flex-start;
+  border-top: 1px solid var(--edge);
+  padding-top: 14px;
+  margin-top: 14px;
+}
+.command-memory .memory-privacy svg {
+  margin-top: 2px;
+}
+@media (max-width: 510px) {
+  .command-memory .memory-warning {
+    justify-content: flex-end;
+  }
+  .command-memory .memory-warning span {
+    flex-basis: 100%;
+  }
+  .settingnav:has(> button:nth-child(5)) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .settingnav:has(> button:nth-child(5)) button {
+    grid-column: span 2;
+  }
+  .settingnav:has(> button:nth-child(5)) button:nth-last-child(-n + 2) {
+    grid-column: span 3;
+  }
+  .command-memory .memory-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .command-memory .memory-actions small {
+    width: 100%;
+  }
+  .command-memory li {
+    gap: 3px;
+  }
+}

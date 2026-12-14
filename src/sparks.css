@@ -1,0 +1,158 @@
+.aura svg.dayleaf-sparks,
+.voice-dock .voice-controls button svg.dayleaf-sparks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 1;
+}
+.aura svg.dayleaf-sparks.is-small {
+  overflow: hidden;
+}
+.ds-sign {
+  stroke: #fff;
+  stroke-width: 2.65;
+  filter: drop-shadow(0 0 2px var(--spark-tint)) drop-shadow(0 0 7px var(--spark-tint));
+  animation: ds-arrive 0.46s 0.11s cubic-bezier(0.17, 0.8, 0.33, 1) backwards;
+}
+.is-small .ds-sign {
+  stroke-width: 4.6;
+  filter: none;
+  animation-delay: 0s;
+}
+[data-state='saved'] .ds-sign {
+  stroke-width: 4.25;
+  stroke: #edfff8;
+}
+.ds-draw {
+  stroke-dasharray: 1;
+  animation: ds-sketch 0.44s 0.17s ease-out backwards;
+}
+.ds-stream circle {
+  animation: ds-collect 0.71s cubic-bezier(0.22, 0.64, 0.32, 1) both;
+}
+.ds-drift {
+  animation: ds-orbit 34s linear infinite;
+}
+.ds-drift path {
+  animation: ds-glint 3s ease-in-out infinite;
+}
+.ds-level,
+.ds-voice {
+  vector-effect: non-scaling-stroke;
+  stroke-width: clamp(1.75px, 0.2vw, 3px);
+  transform: scaleY(var(--peak));
+}
+.is-small .ds-level,
+.is-small .ds-voice {
+  stroke-width: 1.65px;
+}
+.ds-level {
+  transition: transform 75ms ease-out;
+}
+.ds-voice {
+  animation: ds-answer 0.7s ease-in-out infinite alternate;
+}
+@keyframes ds-collect {
+  0% {
+    transform: var(--launch);
+    opacity: 0;
+  }
+  16% {
+    opacity: 1;
+  }
+  46% {
+    transform: var(--bend);
+    opacity: 0.95;
+  }
+  84% {
+    transform: var(--landing);
+    opacity: 1;
+  }
+  100% {
+    transform: var(--landing);
+    opacity: 0;
+  }
+}
+@keyframes ds-arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes ds-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ds-sketch {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes ds-glint {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.65);
+  }
+  55% {
+    opacity: 0.97;
+    transform: scale(1.12);
+  }
+}
+@keyframes ds-answer {
+  from {
+    transform: scaleY(2);
+  }
+  to {
+    transform: scaleY(var(--peak));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aura .dayleaf-sparks * {
+    animation: none;
+    transition: none;
+  }
+  .dayleaf-sparks .ds-stream {
+    display: none;
+  }
+  .dayleaf-sparks .ds-level,
+  .dayleaf-sparks .ds-voice {
+    transform: scaleY(var(--still));
+  }
+}
+
+/* The large character stays visible. Only the badge carries the live meter. */
+.aura svg.dayleaf-sparks.is-badge {
+  width: clamp(32px, 23%, 58px);
+  height: auto;
+  aspect-ratio: 1;
+  inset: auto 4% 5% auto;
+  border-radius: 50%;
+  box-shadow: 0 4px 14px #110c2650;
+}
+.is-badge .ds-sign {
+  animation: none;
+  filter: none;
+  stroke: var(--spark-tint);
+  stroke-width: 3.4;
+}
+.is-badge .ds-draw {
+  animation-delay: 0s;
+  animation-duration: 0.25s;
+}
+.is-badge .ds-level,
+.is-badge .ds-voice {
+  stroke-width: 1.9;
+}
+.still .dayleaf-sparks .ds-level,
+.still .dayleaf-sparks .ds-voice {
+  transform: scaleY(var(--still));
+}

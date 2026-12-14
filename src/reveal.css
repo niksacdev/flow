@@ -1,0 +1,61 @@
+.dayleaf-reveal {
+  position: relative;
+  display: block;
+  width: min(85vw, clamp(300px, 45dvh, 420px));
+  max-width: 100%;
+  aspect-ratio: 1;
+  flex: none;
+  pointer-events: none;
+  isolation: isolate;
+}
+.dayleaf-reveal canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.dayleaf-reveal .dlr-prize {
+  position: absolute;
+  inset: 14%;
+  transform-origin: center 60%;
+  animation: dlr-land 1.48s 0.48s both;
+}
+@keyframes dlr-land {
+  0% {
+    opacity: 0;
+    transform: scale(0.08) rotate(-28deg);
+    animation-timing-function: cubic-bezier(0.14, 0.66, 0.37, 1);
+  }
+  12% {
+    opacity: 1;
+  }
+  32% {
+    transform: translateY(-10%) scale(1.065) rotate(5deg);
+    animation-timing-function: cubic-bezier(0.46, 0, 0.82, 0.44);
+  }
+  51% {
+    transform: translateY(4%) scale(1.055, 0.92) rotate(-3deg);
+    animation-timing-function: cubic-bezier(0.18, 0.64, 0.3, 1);
+  }
+  69% {
+    transform: translateY(-3%) scale(0.985, 1.035) rotate(1.6deg);
+    animation-timing-function: ease-in-out;
+  }
+  86% {
+    transform: translateY(1%) scale(1.01, 0.99) rotate(-0.5deg);
+    animation-timing-function: ease-out;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0);
+  }
+}
+.dayleaf-reveal.dlr-still * {
+  animation: none;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dayleaf-reveal .dlr-prize {
+    animation: none;
+  }
+}
