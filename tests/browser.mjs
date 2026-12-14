@@ -6,7 +6,9 @@ const b = await chromium.launch({
 })
 try {
   const page = await b.newPage({ viewport: { width: 1440, height: 960 } })
-  page.setDefaultTimeout(3000)
+  // Browser actionability on a cold macOS runner can take several seconds.
+  // The latency suite measures application deadlines separately.
+  page.setDefaultTimeout(15000)
   const failures = []
   page.on('pageerror', (e) => {
     console.log(e)

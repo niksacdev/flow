@@ -157,7 +157,9 @@ try {
   await view('Note')
   await click('Draft blog post')
   await button('Save draft').waitFor()
-  assert((await captured.innerText()).includes(generated))
+  // The blog layout can appear before the editor has received the final text.
+  await captured.filter({ hasText: generated }).waitFor()
+  assert.equal(await captured.innerText(), generated)
   assert.equal(requests.length, 2)
   for (const body of requests) {
     assert.equal(body.model, 'lfm3-omni')
