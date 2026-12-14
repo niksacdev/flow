@@ -17,3 +17,9 @@ The editor limits model and plugin connections to loopback. A local server can l
 The application chooses tools, validates arguments, limits steps and checks deadlines. The model cannot grant permissions. Each approved Obsidian read is bound to a chosen path and endpoint. Disable the adapter to revoke pending access. An approved result can appear in the answer. Review changes and exports yourself.
 
 For implementation guidance see [OpenAI’s agent safety guidance](https://developers.openai.com/api/docs/guides/agent-builder-safety) and [agent workflow guide](https://developers.openai.com/api/docs/guides/agents/sdk). Flow uses an application-owned TypeScript loop with local models. No hosted session, API key or external tracing service is required. [Agent tests](tests/agent.test.ts) and [Obsidian tests](tests/obsidian.test.ts) exercise these boundaries.
+
+## Mac desktop build
+
+The Electron renderer is isolated and sandboxed. The preload exposes only setup status, selection, cancellation and status events. Only bundled assets are mapped to the editor origin. No port serves the desktop interface. The main process restricts renderer requests to local model endpoints and the optional Obsidian adapter. Managed servers require a random per-launch credential and an identity check. Other user-configured local services have their own trust boundaries.
+
+Desktop downloads use fixed revisions, byte counts, HTTPS distribution hosts and SHA-256 hashes. The disk image has an ad hoc signature for the developer preview. This does not authenticate the publisher. Public distribution requires Developer ID signing, hardened runtime review and Apple notarization. Keep signing material out of the repository and pull request jobs.

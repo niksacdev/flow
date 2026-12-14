@@ -2,15 +2,15 @@
 
 **An editor that flows with your thoughts.**
 
-A voice-first local writing workspace that opens folders of Markdown, including Obsidian vaults. This is a browser-based developer preview for Apple Silicon. The app runs independently of Obsidian. No account or subscription is required.
+A voice-first local writing workspace that opens folders of Markdown, including Obsidian vaults. The Apple Silicon desktop preview opens in its own window. No account, subscription, separate browser or Terminal is required.
 
-**Cloning this repository?** Start with [Build from source](#build-from-source). The repository contains source and synthetic fixtures. The desktop launcher, built editor and model weights are separate.
+## Install Flow on a Mac
 
-## Run the downloaded build on a Mac
+Open **Flow-Apple-Silicon.dmg**, drag **Flow** to **Applications**, then launch Flow from Applications. Use macOS 13.5 or newer on Apple Silicon. This developer build has an ad hoc signature and has not been notarized by Apple. macOS may block the first launch. See [installation and trust](docs/INSTALL.md).
 
-Unzip the package and double-click **Open-Flow.command**. Choose **e** for the voice ensemble with LFM3 Omni and d1, **y** for Omni alone or **n** for typing and local commands without downloaded models. The launcher fetches checksum-pinned files and remembers the choice. No prior Node.js or Homebrew installation is needed. This unsigned developer preview targets Apple Silicon and macOS 13.5 or newer. See the [installation guide](docs/INSTALL.md) for downloads, browser requirements and offline use.
+Choose **Write without AI** for immediate offline editing, **LFM3 Omni** for voice and writing (1.4 GB), or **LFM3 Omni + d1** for extra intent suggestions (2.5 GB total). The runtime ships inside the app. Model downloads are optional, verified and cached locally. Keep writing while they finish. Manage your choice under **Settings → Models**.
 
-The launcher opens http://127.0.0.1:4173/ and manages the optional local model processes. Leave Terminal open while using Flow. After saving, press Control-C to stop the editor and its models. For an editor-only session, use `bash Start-Flow.command` from Resources. The downloaded build uses a native Go launcher.
+**Building from source?** See [build instructions](docs/INSTALL.md#build-from-source). The Go launcher remains available for the browser edition. The two editions store personal notes in separate profiles. Use a backup copy of a vault when testing.
 
 ## Writing comes first
 

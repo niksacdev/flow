@@ -35,6 +35,7 @@ import {
   type Route,
 } from './local'
 import './local.css'
+import { DesktopSettings } from './DesktopModels'
 
 export type Panel = 'Workspace' | 'Models' | 'Geek mode' | 'Obsidian' | 'Commands'
 export type Controls = { config: Preferences; setConfig: (config: Preferences) => void }
@@ -333,7 +334,10 @@ function Decisions({ config, setConfig }: Controls) {
             </button>
           </div>
           <small role="status">
-            {status || 'Start the ensemble on your Mac or run a compatible local d1 server.'}
+            {status ||
+              (window.flowDesktop
+                ? 'Choose Omni with d1 on this Mac or use your own local d1 server.'
+                : 'Start the ensemble on your Mac or run a compatible local d1 server.')}
           </small>
         </>
       )}
@@ -348,6 +352,7 @@ export function Models(p: Controls) {
         <Cpu size={18} />
         <b>Local models</b>
       </div>
+      <DesktopSettings />
       <p>One instance of LFM3 Omni handles all four inputs. Choose an input to change its model.</p>
       <div className="routes">
         {features.map((name) => {
@@ -389,9 +394,11 @@ export function Models(p: Controls) {
       </div>
       <Decisions {...p} />
       <div className="prefFoot">
-        <a href="/models.txt" target="_blank" rel="noreferrer">
-          Setup guide <ArrowUpRight size={13} />
-        </a>
+        {!window.flowDesktop && (
+          <a href="/models.txt" target="_blank" rel="noreferrer">
+            Setup guide <ArrowUpRight size={13} />
+          </a>
+        )}
         <button
           onClick={() =>
             p.setConfig({

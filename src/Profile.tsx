@@ -25,6 +25,7 @@ import { hasLocalVoice } from './recorder'
 import '@fontsource/lora/latin-600-italic.css'
 import './voice.css'
 import { Orb, PreviewButton } from './Orb'
+import { desktopSnapshot } from './desktopSession'
 
 export const styles = ['My own words', 'Short & sharp', 'Reflective', 'Playful'] as const
 export type Style = (typeof styles)[number]
@@ -44,7 +45,10 @@ export type Profile = {
 }
 export const profileKey = 'dayleaf-profile-v1'
 export function recommended(): Profile {
+  const desktop = desktopSnapshot()
   const voice = !!(
+    (!desktop ||
+      (desktop.mode !== 'off' && desktop.stage !== 'error' && desktop.stage !== 'choose')) &&
     typeof navigator.mediaDevices?.getUserMedia === 'function' &&
     window.isSecureContext &&
     typeof MediaRecorder !== 'undefined'
