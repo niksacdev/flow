@@ -25,6 +25,13 @@ page.on('pageerror', (error) => errors.push(error.message))
 const button = (name) => page.getByRole('button', { name, exact: true })
 const click = (name) => button(name).click()
 const editor = page.getByRole('textbox', { name: 'Captured thought', exact: true })
+// Select through the editor's keyboard handler so ProseMirror owns the selection
+// when focus returns from a popover or a voice control.
+const replaceText = async (text) => {
+  await editor.press('ControlOrMeta+a')
+  await page.keyboard.insertText(text)
+  assert.equal(await editor.innerText(), text)
+}
 const live = page.locator('.notebook-live')
 const stored = () => page.evaluate(() => localStorage.getItem('dayleaf-personal-v1'))
 const guarded = () =>
@@ -143,7 +150,7 @@ try {
   await page.locator('.nb-styles').getByText('Reading list').waitFor()
   await page.locator('.nb-styles').getByText('Linked from this note').waitFor()
   await related.click()
-  await editor.fill('Quasar')
+  await replaceText('Quasar')
   await related.waitFor({ state: 'hidden' })
   const remembered = () => page.evaluate(() => localStorage.getItem('dayleaf-writing-tone-v1-note'))
   await click('Writing commands')
@@ -153,7 +160,7 @@ try {
   await click('Remember this style')
   assert.equal(await remembered(), 'Reflective')
   const original = 'The train rolled into Kyoto just after dawn.'
-  await editor.fill(original)
+  await replaceText(original)
   await click('Voice only')
   await editor.waitFor({ state: 'hidden' })
   await click('Show page')
@@ -170,7 +177,7 @@ try {
 
   // A later run starts from the writer's edits. The incomplete draft never becomes input.
   const revised = original + ' The doors opened.'
-  await editor.fill(revised)
+  await replaceText(revised)
   await click('Draft blog post')
   const prompt = await request(1)
   assert(prompt.includes(revised))
@@ -244,7 +251,7 @@ try {
   await live.filter({ hasText: 'A bell rang' }).waitFor()
   await click('Edit page')
   const correction = 'I paused on the bridge.'
-  await editor.fill(correction)
+  await replaceText(correction)
   assert(await button('Save note').isDisabled())
   await send(4, ' in Kyoto.', true)
   const final = 'A bell rang in Kyoto.'
