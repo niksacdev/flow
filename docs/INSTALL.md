@@ -1,4 +1,25 @@
-# Open Flow on an Apple Silicon Mac
+# Install Flow on Apple Silicon
+
+## Drag and drop
+
+1. Open **Flow-Apple-Silicon.dmg** on macOS 13.5 or newer. Drag **Flow** to **Applications**. Eject the disk image.
+2. Open **Flow** in Applications. This developer preview has an ad hoc signature. Apple has not verified the developer or notarized this build. Gatekeeper may block it. Only install a build you trust. See [Apple’s guide to opening downloaded apps](https://support.apple.com/en-us/102445) and follow your organization’s policies. Do not disable Gatekeeper.
+3. Choose your setup in the app. You can start writing without a model or internet connection. The microphone permission is separate and only needed when you record.
+4. Quit from the Flow menu or press **⌘Q**. Flow stops the model processes it started. Save vault edits first.
+
+| Choice | Additional download | Features |
+| --- | --- | --- |
+| Write without AI | None | Typing, search, graph and local note tools |
+| LFM3 Omni | Up to 1.4 GB | Dictation, media and assisted writing |
+| LFM3 Omni + d1 | Up to 2.5 GB total | Also suggests commands and writing tools |
+
+The disk image includes Electron and a checksum-pinned llama.cpp runtime. Review the [Omni](https://huggingface.co/LiquidAI/LFM3-Omni-2B-GGUF) and [d1](https://huggingface.co/LiquidAI/d1-2B-GGUF) model terms before downloading. Only a download choice contacts Hugging Face and its distribution hosts. They receive normal file requests, including your IP address. No note, voice clip or prompt goes with those requests.
+
+**Continue in background** leaves setup running while you write. The progress bar reports bytes and the current file. Flow checks SHA-256 before installing each file and verifies model identity before enabling requests. **Cancel setup** discards the partial transfer and keeps verified files. Use **Settings → Models** to retry, switch or turn off AI. Retry reuses full verified files and starts an incomplete file again. If another program is using port 8080 or 8087, close that server and retry. Use other loopback ports for custom models.
+
+The default cache is `~/Library/Application Support/Flow/Models`. Flow can reuse the older Dayleaf Models folder when the current one is absent. Normal launches only check local files. If files are missing, use setup to approve a download again. A fresh app profile has its own personal notes. Export important personal notes from the old browser workspace before moving. Vault files remain in the folder you select.
+
+## Browser edition and earlier ZIP builds
 
 Use the **complete Mac release ZIP** on an Apple Silicon Mac. This preview targets macOS 13.5 or newer. Keep the extracted folder together. **The editor works offline on first launch.** The ZIP includes a native Go launcher and the built editor. You can open it without installing Go, Node.js or a package manager.
 
@@ -40,6 +61,10 @@ New installations save the startup choice and optional AI files in `~/Library/Ap
 **Upgrading from Dayleaf?** If only `~/Library/Application Support/Dayleaf` exists, Flow keeps using that folder for your models, startup choice and runtime settings. This avoids a second download. Use that folder for the settings and recovery steps below. If both folders exist, the launcher uses the Flow folder and leaves the older one untouched. Keep using the same browser profile for your personal notes.
 
 ## Build from source
+
+For the desktop app on an Apple Silicon build machine, install Node.js 24, Xcode command line tools and the locked dependencies with `npm ci --ignore-scripts`. Run `npm run package:mac` to produce `.desktop/Flow.app`, `.desktop/Flow-Apple-Silicon.dmg` and its SHA-256 file. Packaging downloads and verifies Electron and llama.cpp. No weights or signing secrets are included. Run `npm run test:desktop` after `npm run build:desktop` for the isolated application test. The test uses an Electron development binary, a disposable profile and a loopback fixture.
+
+### Browser launcher
 
 Skip this section for the prebuilt Mac ZIP. To reproduce the Finder launchers from source, install Node.js 24 with npm and Go 1.27.5 or newer. Run these commands at the project root.
 

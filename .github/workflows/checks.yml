@@ -77,5 +77,35 @@ jobs:
       - name: Exercise the editor and a disposable vault through the Mac launcher
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
-          npm run build
+          npm run build:desktop
           npm run test:browser -- --native-smoke
+      - name: Check the desktop window, profile and offline relaunch
+        timeout-minutes: 3
+        run: |
+          node node_modules/electron/install.js
+          npm run test:desktop
+      - name: Build and verify the drag-and-drop Mac app
+        run: bash scripts/package-mac.sh
+      - name: Check the packaged app opens
+        run: |
+          profile="$(mktemp -d)"
+          .desktop/Flow.app/Contents/MacOS/Flow --user-data-dir="$profile" &
+          app=$!
+          trap 'kill "$app" 2>/dev/null || true' EXIT
+          for i in {1..40}; do
+            kill -0 "$app"
+            if [ -d "$profile/Local Storage/leveldb" ]; then break; fi
+            sleep 0.5
+          done
+          test -d "$profile/Local Storage/leveldb"
+          kill -0 "$app"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Flow-Apple-Silicon
+          path: |
+            .desktop/Flow-Apple-Silicon.dmg
+            .desktop/Flow-Apple-Silicon.dmg.sha256
+          include-hidden-files: true
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7

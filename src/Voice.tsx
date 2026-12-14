@@ -33,6 +33,8 @@ import {
 import type { Note } from './types'
 import { type Profile, Sky, Wordmark } from './Profile'
 import { Orb } from './Orb'
+import { DesktopStatus } from './DesktopModels'
+import { modelHint } from './desktopSession'
 import { type VoiceCommand, parseCommand } from './voiceCommands'
 import { type RecallMatch, isRecall, recall, chooseMatch } from './recall'
 import { previewRate } from './partial'
@@ -159,7 +161,7 @@ function review(cmd: VoiceCommand, p: Props): Pending | undefined {
       case 'save':
         description = p.vault
           ? 'Save all ' + p.dirty + ' changed notes to this vault?'
-          : 'Save your personal notes in this browser?'
+          : 'Save your personal notes on this device?'
         break
       case 'favorite':
         description = (value === 'hide' ? 'Unstar ' : 'Star ') + target + '?'
@@ -813,6 +815,18 @@ export default function Voice(p: Props) {
     }
   }
   async function listen(previous?: Recording, count = 0, command: boolean | 'replace' = false) {
+    const hint = modelHint(routeFor(config, 'Audio').port)
+    if (hint) {
+      keyboard()
+      show((old) => ({
+        capture: old?.capture,
+        heard: '',
+        blocked: true,
+        modelError: true,
+        answer: hint,
+      }))
+      return
+    }
     const book = atHome && (memo || !!reply?.capture)
     const dictate = !command && (book || memo)
     let busy = false
@@ -1375,6 +1389,7 @@ export default function Voice(p: Props) {
           </button>
         </div>
         <div className="v-settings">
+          <DesktopStatus open={() => run('settings', 'Models')} />
           {p.reminder && (
             <button title="Review reminders" onClick={() => run('tasks')}>
               <Bell size={18} />

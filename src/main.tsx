@@ -1,4 +1,13 @@
-import { useState, useEffect, useRef, useMemo, useDeferredValue, lazy, Suspense } from 'react'
+import {
+  useState,
+  useEffect,
+  useRef,
+  useMemo,
+  useDeferredValue,
+  useSyncExternalStore,
+  lazy,
+  Suspense,
+} from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   Bell,
@@ -49,6 +58,8 @@ import { readVocabulary, saveVocabulary, type Vocabulary } from './vocabulary'
 import type { VoiceCommand } from './voiceCommands'
 import Assistant, { Graph } from './Assistant'
 import { Modal, Settings as SettingsPanel, SearchBox, TaskList, taskKey } from './Tools'
+import { DesktopSetup } from './DesktopModels'
+import { observeDesktop, readyMode } from './desktopSession'
 const Publish = lazy(() => import('./Publish'))
 const key = 'dayleaf-personal-v1'
 function load(): Note[] {
@@ -69,6 +80,9 @@ const phone = () => window.innerWidth < 800
 const compact = () => window.innerWidth < 1100
 const initial = load()
 function App() {
+  // Recompute model defaults only when availability changes. Keep the editor
+  // and explicit preferences intact throughout background installation.
+  useSyncExternalStore(observeDesktop, readyMode)
   const [profile, setProfile] = useState(loadProfile)
   const [onboard, setOnboard] = useState(false)
   const [home, setHome] = useState(true)
@@ -226,7 +240,7 @@ function App() {
       localStorage.setItem(key, JSON.stringify(notes))
       setError('')
     } catch {
-      setError('Browser storage full or unavailable. Download your note before leaving.')
+      setError('Local storage full or unavailable. Download your note before leaving.')
     }
   }, [notes, vault])
   useEffect(() => {
@@ -385,7 +399,7 @@ function App() {
   }
   async function save() {
     if (!vault) {
-      setMessage(error || 'Saved in this browser')
+      setMessage(error || (window.flowDesktop ? 'Saved on this Mac' : 'Saved in this browser'))
       return
     }
     if (saving || !dirty.size) return
@@ -1055,7 +1069,10 @@ function App() {
                     (await Notification.requestPermission()) === 'granted'
                   )
                     setNotifications(true)
-                  else setMessage('Notifications are unavailable. Check your browser permissions.')
+                  else
+                    setMessage(
+                      'Notifications are unavailable. Check your notification permissions.',
+                    )
                 }}
               />
             )}
@@ -1125,7 +1142,10 @@ function App() {
             )}
             {dialog === 'Delete note?' && (
               <>
-                <p>Remove “{note.title || 'Untitled'}” from your browser? This cannot be undone.</p>
+                <p>
+                  Remove “{note.title || 'Untitled'}” from your personal notes? This cannot be
+                  undone.
+                </p>
                 <button
                   className="primary"
                   onClick={() => {
@@ -1173,4 +1193,12 @@ function App() {
     </div>
   )
 }
-createRoot(document.getElementById('root')!).render(<App />)
+createRoot(document.getElementById('root')!).render(
+  window.flowDesktop ? (
+    <DesktopSetup>
+      <App />
+    </DesktopSetup>
+  ) : (
+    <App />
+  ),
+)

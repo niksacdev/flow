@@ -242,7 +242,8 @@ export default function CommandMemory({ vocab, update }: Props) {
       <div className="memory-privacy">
         <LockKeyhole size={14} />
         <small>
-          Phrases, commands and use counts stay in this browser profile. This list stores no
+          Phrases, commands and use counts stay in{' '}
+          {window.flowDesktop ? 'Flow on this Mac' : 'this browser profile'}. This list stores no
           recordings or note text.
         </small>
       </div>

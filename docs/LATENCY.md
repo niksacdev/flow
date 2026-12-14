@@ -147,3 +147,7 @@ The first summary hit its 3.5 s cap and the instant text stayed available. The r
 A separate Linux process test with two d1 attempts per action returned the requested charm both times. Two command suggestions missed the 3 s limit under load. These misses motivated keeping the command field editable and preserving the original phrase on timeout. They do not establish a typical miss rate.
 
 The first end-to-end trial also hit the 3 s command deadline. Restricting explicit current-note requests to the eligible note tools and a clarification option let the same synthetic question complete on the next run. Geek mode measured 3.41 s for transcription, 2.42 s for d1 and 11.24 s for the confirmed two-step LFM3 answer, including a single task lookup. This used real local models and a synthetic microphone, with no personal vault. One passing retry does not establish reliability.
+
+## Desktop setup
+
+Installation is independent of the inference queue. It has zero model wait for writing and uses no inference to select a download. The renderer offers background setup, cancellation and typing. A stalled transfer stops after 90 seconds without data, file preparation has a two-hour ceiling and runtime readiness has a separate two-minute ceiling. A failed or unavailable managed model leaves typing available and requires a deliberate retry. Existing inference caps still apply after startup.

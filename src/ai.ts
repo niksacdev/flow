@@ -1,6 +1,7 @@
 import { budgetForMedia, checkBudget, modelBudget, withinBudget } from './latency.ts'
 import { isPreviewWav, previewRate, wavHeader } from './partial.ts'
 import { completionStream } from './stream.ts'
+import { modelHint } from './desktopSession.ts'
 
 // The host and paths are fixed. Tool dispatch lives in agent.ts and cannot
 // change the transport, follow redirects or enable remote fallback.
@@ -43,6 +44,8 @@ async function request(
   { decision, onText }: { decision?: boolean; onText?: LocalInput['onText'] } = {},
 ) {
   checkBudget(signal)
+  const hint = modelHint(port)
+  if (hint) throw new Error(hint)
   const url = endpoint(port) + (decision ? '/systemone' : body ? '/chat/completions' : '/models')
   let result: Response
   try {
@@ -58,6 +61,8 @@ async function request(
     })
   } catch {
     signal.throwIfAborted()
+    if (typeof window !== 'undefined' && window.flowDesktop)
+      throw new Error('The local model is unavailable. Check Settings → Models and try again.')
     throw new Error(
       `Can't reach the local model on port ${port}. Start llama-server and check local network access.`,
     )
@@ -222,14 +227,14 @@ async function snapshot(
   canvas.width = Math.max(1, Math.round(width * scale))
   canvas.height = Math.max(1, Math.round(height * scale))
   const ctx = canvas.getContext('2d')
-  if (!ctx) throw new Error('This browser cannot prepare visual input.')
+  if (!ctx) throw new Error('Flow couldn’t prepare this visual input.')
   ctx.fillStyle = 'white'
   ctx.fillRect(0, 0, canvas.width, canvas.height)
   ctx.drawImage(source, 0, 0, canvas.width, canvas.height)
   checkBudget(signal)
   const jpeg = await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/jpeg', 0.87))
   checkBudget(signal)
-  if (!jpeg) throw new Error('This browser cannot encode visual input.')
+  if (!jpeg) throw new Error('Flow couldn’t encode this visual input.')
   const url = await base64(jpeg, signal, 'data:image/jpeg;base64,')
   return { type: 'image_url', image_url: { url } }
 }
@@ -301,7 +306,7 @@ async function toWav(file: File, signal: AbortSignal) {
   const decoder = new OfflineAudioContext(1, 1, rate)
   const decoded = await decoder.decodeAudioData(bytes).catch(() => {
     checkBudget(signal)
-    throw new Error('This browser cannot decode the audio. Try a WAV or MP3 clip.')
+    throw new Error('Flow couldn’t decode the audio. Try a WAV or MP3 clip.')
   })
   checkBudget(signal)
   if (decoded.duration > 180) throw new Error('Choose an audio clip of three minutes or less.')

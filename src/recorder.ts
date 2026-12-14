@@ -110,7 +110,7 @@ export async function startRecording(
     recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined)
   } catch {
     stopTracks(stream)
-    throw Error('Unable to record audio in this browser. Choose an audio file or type instead.')
+    throw Error('Unable to record audio. Choose an audio file or type instead.')
   }
 
   const chunks: Blob[] = []
@@ -262,7 +262,7 @@ export async function speakLocal(text: string, signal?: AbortSignal): Promise<vo
     const utterance = new SpeechSynthesisUtterance(text)
     utterance.voice = voice
     if (utterance.voice?.localService !== true)
-      throw Error('The browser could not select an offline voice.')
+      throw Error('Flow could not select an offline voice.')
     utterance.lang = voice.lang
     function done(error?: Error) {
       if (cancelPlayback !== cancel) return

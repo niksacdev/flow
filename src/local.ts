@@ -1,4 +1,5 @@
 import { defaultAI, type AIConfig } from './ai'
+import { readyMode } from './desktopSession.ts'
 import type { AgentStep } from './agent'
 import type { BudgetKey } from './latency'
 export { checkRoute } from './ai'
@@ -30,6 +31,8 @@ export const defaults: Preferences = {
 export const defaultDecision = { model: 'd1-2b', port: 8087, tools: false }
 export function quickAIEnabled(p: Preferences) {
   if (p.quickAI !== undefined) return p.quickAI
+  const mode = readyMode()
+  if (mode) return mode !== 'off'
   return (
     typeof document !== 'undefined' &&
     !!document.querySelector('meta[name="dayleaf-local-ai"][content="enabled"]')
@@ -37,6 +40,8 @@ export function quickAIEnabled(p: Preferences) {
 }
 export function decisionRoute(p: Preferences) {
   if (p.decision !== undefined) return p.decision
+  const mode = readyMode()
+  if (mode) return mode === 'ensemble' ? defaultDecision : null
   return typeof document !== 'undefined' &&
     document.querySelector('meta[name="dayleaf-ensemble"][content="enabled"]')
     ? defaultDecision

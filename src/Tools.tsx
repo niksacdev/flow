@@ -347,9 +347,10 @@ export function Settings(
             Storage and privacy
           </div>
           <p>
-            Personal notes are stored in this browser profile. Vault content stays out of browser
-            storage. Neither is encrypted by the editor. Keep backups and enable FileVault on your
-            Mac.
+            Personal notes are stored in{' '}
+            {window.flowDesktop ? 'Flow on this Mac' : 'this browser profile'}. Vault content stays
+            in your own folder. Neither is encrypted by the editor. Keep backups and enable
+            FileVault on your Mac.
           </p>
         </div>
       )}

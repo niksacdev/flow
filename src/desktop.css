@@ -1,0 +1,267 @@
+.mac-setup .voice-header {
+  display: flex;
+  justify-content: space-between;
+}
+.model-private,
+.model-ready,
+.model-failure,
+.model-actions,
+.model-bytes {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.model-private {
+  color: var(--silver);
+  font-size: 13px;
+}
+.model-private svg,
+.mac-setup .model-ready {
+  color: #a3e8d3;
+}
+.mac-setup .setup-center {
+  padding-bottom: clamp(30px, 7vh, 86px);
+}
+.mac-setup .aurora {
+  top: 6%;
+  height: 47%;
+}
+.mac-setup .aura {
+  width: clamp(98px, 20vh, 215px);
+  margin-bottom: 12px;
+}
+.mac-setup .voice-deck {
+  text-wrap: balance;
+  max-width: 490px;
+}
+.model-plans,
+.model-progress {
+  width: min(456px, 100%);
+}
+.model-plans {
+  display: grid;
+  gap: 10px;
+  margin-top: 26px;
+  text-align: left;
+}
+.model-plans label {
+  border-radius: 16px;
+  border: 1px solid var(--edge);
+  padding: 15px 19px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  position: relative;
+}
+.model-plans label:has(:checked) {
+  border-color: #6ca689;
+  background-color: #edf7ef;
+}
+.model-plans label:has(:focus-visible) {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+.mac-setup .model-plans label {
+  background: #ffffff08;
+  border-color: var(--stroke);
+}
+.mac-setup .model-plans label:hover {
+  background-color: #ffffff12;
+}
+.mac-setup .model-plans label:has(:checked) {
+  background: linear-gradient(115deg, #45396c9e, #27233bcc);
+  border-color: #b39bff;
+}
+.mac-setup .model-plans label:has(:focus-visible) {
+  outline-color: var(--lilac);
+}
+.model-plans input {
+  position: absolute;
+  margin: 0;
+  opacity: 0;
+}
+.model-plans i {
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid #929599;
+}
+.model-plans :checked ~ i {
+  color: white;
+  background: var(--green);
+  border-color: transparent;
+}
+.mac-setup .model-plans :checked ~ i {
+  color: #211738;
+  background: var(--lilac);
+}
+.model-plans label > svg {
+  color: var(--green);
+}
+.mac-setup .model-plans label > svg {
+  color: var(--lilac);
+}
+.mac-setup .model-plans label:last-child > svg {
+  color: #ffbfac;
+}
+.model-plans label i svg {
+  stroke-width: 3;
+}
+.model-plans b {
+  font-weight: 560;
+  letter-spacing: -0.025em;
+}
+.mac-setup .model-plans b {
+  font-size: 16px;
+}
+.model-plans label small {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+  margin: 3px 0 0;
+}
+.model-plans strong {
+  border-radius: 12px;
+  padding: 2px 8px;
+  color: var(--green);
+  background: var(--pale);
+  font-size: 11px;
+  font-weight: 530;
+}
+.mac-setup .model-plans strong {
+  background: #b49cfc20;
+  color: #dacaff;
+}
+.model-actions {
+  flex-wrap: wrap;
+  margin-top: 17px;
+}
+.mac-setup .model-actions {
+  justify-content: center;
+  gap: 8px 22px;
+  margin-top: 28px;
+}
+.model-disclosure {
+  margin-top: 16px;
+  text-wrap: balance;
+}
+.model-settings {
+  margin: 14px 0 18px;
+}
+.model-settings .model-plans {
+  width: 100%;
+  margin: 0;
+}
+.model-settings .model-plans label {
+  padding: 11px 13px;
+  border-radius: 10px;
+}
+.model-settings .model-plans > label > svg {
+  width: 18px;
+}
+.model-settings .model-progress {
+  width: 100%;
+}
+.model-settings .model-actions + small {
+  margin-top: 11px;
+}
+.model-settings .model-ready {
+  font-weight: 550;
+  color: var(--green);
+}
+.model-failure {
+  max-width: 450px;
+  background-color: #9f30261a;
+  padding: 15px;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+  text-align: left;
+  color: #982819;
+}
+.mac-setup .model-failure {
+  color: #ffd2c1;
+  background-color: #ef87691a;
+}
+.model-progress {
+  text-align: left;
+  font-size: 14px;
+  font-weight: 540;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.mac-setup .model-progress,
+.mac-setup .model-ready,
+.mac-setup .model-failure {
+  margin-top: 30px;
+}
+.mac-setup .model-progress {
+  background: linear-gradient(125deg, #29283896, #191924ba);
+  padding: 22px;
+  border: 1px solid var(--stroke);
+  border-radius: 18px;
+}
+.model-progress span {
+  color: var(--dim);
+  font-weight: 450;
+}
+.model-progress progress {
+  display: block;
+  height: 8px;
+  width: 100%;
+  margin: 13px 0 9px;
+  border: 0;
+}
+.model-progress progress[value] {
+  appearance: none;
+}
+.model-progress progress::-webkit-progress-bar {
+  background: #88918c33;
+  border-radius: 8px;
+}
+.model-progress progress::-webkit-progress-value {
+  background: var(--green);
+  border-radius: 8px;
+}
+.mac-setup progress::-webkit-progress-value {
+  background: linear-gradient(110deg, #a98af4, #ddcaff);
+}
+.model-bytes {
+  justify-content: space-between;
+  font-size: 12px;
+}
+@media (max-width: 520px) {
+  .model-plans label {
+    padding: 14px;
+    gap: 10px;
+  }
+  .model-plans label > svg {
+    display: none;
+  }
+  .mac-setup .model-plans b {
+    font-size: 15px;
+  }
+  .mac-setup .model-actions {
+    flex-direction: column;
+  }
+  .mac-setup .setup-center {
+    padding-bottom: 25px;
+  }
+}
+@media (max-height: 690px) {
+  .mac-setup .aura {
+    width: 94px;
+  }
+  .mac-setup .model-actions,
+  .mac-setup .model-plans {
+    margin-top: 15px;
+  }
+  .mac-setup .setup-center {
+    padding-bottom: 22px;
+  }
+}
