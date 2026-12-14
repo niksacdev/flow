@@ -129,3 +129,5 @@ npm run test:browser
 ```
 
 The browser suite starts and stops a local server on port 4173. Close any other instance first. Browser checks use synthetic fixtures. Keep vault data, local settings and weights outside the repository.
+
+After building the launcher, run `npm run test:browser -- --native-smoke` to exercise the built editor, a disposable vault and conflict recovery through the native server. CI runs this on macOS arm64 with Chrome. This check uses simulated inference. The separate Apple Silicon verification above requires local weights and Metal.
