@@ -1,11 +1,11 @@
 #!/bin/sh
-# Build the desktop launcher from the standard library with a local Go 1.24+ SDK.
+# Build the desktop launcher from the standard library with a local Go 1.27.5+ SDK.
 set -eu
 root=$(CDPATH='' cd "$(dirname "$0")/.." && pwd)
 cd "$root/launcher"
 export CGO_ENABLED=0 GOTOOLCHAIN=local
 if ! go version 2>/dev/null | grep -q '^go version go'; then
-  echo 'Building Flow requires Go 1.24 or later on PATH.' >&2
+  echo 'Building Flow requires Go 1.27.5 or later on PATH.' >&2
   exit 1
 fi
 

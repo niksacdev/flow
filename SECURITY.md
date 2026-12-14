@@ -4,7 +4,7 @@ This is a public repository for a developer preview. Treat every pushed branch, 
 
 ## Before pushing
 
-1. Install Node.js 24, Go 1.24 or newer and [Gitleaks](https://github.com/gitleaks/gitleaks/releases) 8.30.1 or newer. Run `npm ci --ignore-scripts`. Inspect any existing Git hook configuration before selecting the repository hooks with `npm run hooks:install`.
+1. Install Node.js 24, Go 1.27.5 or newer and [Gitleaks](https://github.com/gitleaks/gitleaks/releases) 8.30.1 or newer. Run `npm ci --ignore-scripts`. Inspect any existing Git hook configuration before selecting the repository hooks with `npm run hooks:install`.
 2. Inspect `git diff --cached --stat` and `git diff --cached`. Review metadata and contents of binary files separately. The pre-commit hook checks the staged tree with Gitleaks, blocks force-added ignored files, checks whitespace, formatting and types, and runs the unit tests and Go vet locally. It uses the installed dependencies. Reinstall after lockfile changes.
 3. Run `gitleaks git --redact --log-opts="origin/main..HEAD" .` on the outgoing commits. Run `npm audit` against the public package list and `govulncheck ./...` from the launcher directory. Run `npm run build` and `npm run test:browser` with a disposable profile. Review the findings before pushing.
 

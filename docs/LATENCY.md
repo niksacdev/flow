@@ -47,7 +47,7 @@ The [scheduler](../src/useWorkspace.ts) waits for 1,250 ms of idle time, or 3,35
 
 ## Reproduce the checks
 
-Run `npm test` and `npm run build` from the source tree after installing dependencies. On a Mac, see [building from source](INSTALL.md#build-from-source). On Linux x86-64 with Go 1.24 or newer, run `bash scripts/build-launcher.sh linux-amd64` then `bin/flow-linux-amd64`. Leave the launcher running and open a second terminal in the source directory. Use an isolated browser and synthetic data.
+Run `npm test` and `npm run build` from the source tree after installing dependencies. On a Mac, see [building from source](INSTALL.md#build-from-source). On Linux x86-64 with Go 1.27.5 or newer, run `bash scripts/build-launcher.sh linux-amd64` then `bin/flow-linux-amd64`. Leave the launcher running and open a second terminal in the source directory. Use an isolated browser and synthetic data.
 
 These browser checks use a fresh profile and simulated model responses, including slow streams and requests that ignore cancellation.
 

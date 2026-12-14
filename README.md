@@ -74,7 +74,7 @@ npm run build
 npm start
 ```
 
-To reproduce the release launcher, use Go 1.24 or newer and run `bash scripts/build-launcher.sh darwin-arm64`. See [build from source](docs/INSTALL.md#build-from-source) for details. Use http://127.0.0.1:4173/ in desktop Chrome. The first install needs internet. The build bundles its fonts and artwork. No network connection is needed to write. To test with installed Chromium, leave the app running and run the following from a second terminal, setting CHROME to the executable on your machine.
+To reproduce the release launcher, use Go 1.27.5 or newer and run `bash scripts/build-launcher.sh darwin-arm64`. See [build from source](docs/INSTALL.md#build-from-source) for details. Use http://127.0.0.1:4173/ in desktop Chrome. The first install needs internet. The build bundles its fonts and artwork. No network connection is needed to write. To test with installed Chromium, leave the app running and run the following from a second terminal, setting CHROME to the executable on your machine.
 
 ```sh
 export CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -119,7 +119,7 @@ node scripts/report.mjs
 
 ## Contributing
 
-Read [the contributor guide](AGENTS.md) and [security checks](SECURITY.md). For code changes use Node.js 24, Go 1.24 or newer and [Gitleaks](https://github.com/gitleaks/gitleaks) 8.30.1 or newer. After installing dependencies, enable the repository hook once per clone. It checks a temporary copy of the staged files without modifying your working tree.
+Read [the contributor guide](AGENTS.md) and [security checks](SECURITY.md). For code changes use Node.js 24, Go 1.27.5 or newer and [Gitleaks](https://github.com/gitleaks/gitleaks) 8.30.1 or newer. After installing dependencies, enable the repository hook once per clone. It checks a temporary copy of the staged files without modifying your working tree.
 
 ```sh
 npm run hooks:install

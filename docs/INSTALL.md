@@ -41,10 +41,10 @@ New installations save the startup choice and optional AI files in `~/Library/Ap
 
 ## Build from source
 
-Skip this section for the prebuilt Mac ZIP. To reproduce the Finder launchers from source, install Node.js 24 with npm and Go 1.24 or newer. Run these commands at the project root.
+Skip this section for the prebuilt Mac ZIP. To reproduce the Finder launchers from source, install Node.js 24 with npm and Go 1.27.5 or newer. Run these commands at the project root.
 
 ```sh
-npm ci
+npm ci --ignore-scripts
 npm run build
 bash scripts/build-launcher.sh darwin-arm64
 bash Open-Flow.command
