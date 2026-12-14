@@ -124,6 +124,11 @@ try {
   })
   assert.equal(await editor.innerHTML(), before)
   await editor.focus()
+  // ProseMirror synchronizes the DOM range asynchronously after focus.
+  // Observe the restored selection without selecting the heading again.
+  await page.waitForFunction((text) => window.getSelection()?.toString() === text, heading, {
+    timeout: 1000,
+  })
   assert.equal(await selection(), heading)
   assert.equal(await editor.getByRole('checkbox').count(), 0)
   await suggested.click()
