@@ -1,0 +1,21 @@
+.quick-ai {
+  border-top: 1px solid var(--edge);
+  margin-top: 10px;
+  padding-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--dim);
+}
+.quick-ai summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 550;
+}
+.quick-ai p {
+  color: var(--ink);
+  margin: 8px 0 0;
+}
+.quick-ai .chip {
+  margin: 8px 5px 0 0;
+  max-width: 100%;
+}

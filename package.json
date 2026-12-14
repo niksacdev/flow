@@ -1,0 +1,44 @@
+{
+  "name": "flow",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "hooks:install": "git config --local core.hooksPath .githooks",
+    "format:check": "prettier --check src tests scripts vite.config.ts tsconfig.json package.json --ignore-unknown",
+    "check": "npm run format:check && tsc --noEmit && npm test && sh scripts/check-go.sh",
+    "build": "tsc --noEmit && vite build",
+    "start": "node scripts/serve.mjs",
+    "test": "node --import tsx --test --test-isolation=none tests/*.test.ts",
+    "browser": "node tests/browser.mjs",
+    "test:browser": "bash scripts/check-browser.sh"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/lora": "^5.3.1",
+    "@tiptap/extension-highlight": "^3.35.2",
+    "@tiptap/extension-placeholder": "^3.35.2",
+    "@tiptap/extension-task-item": "^3.35.2",
+    "@tiptap/extension-task-list": "^3.35.2",
+    "@tiptap/markdown": "^3.35.2",
+    "@tiptap/react": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
+    "dompurify": "^3.5.1",
+    "lucide-react": "^1.91.0",
+    "marked": "^18.4.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

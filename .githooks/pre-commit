@@ -1,0 +1,27 @@
+#!/bin/sh
+# Check the exact staged tree, including partially staged files. Do not stash,
+# format or rewrite the developer's working copy.
+set -eu
+if ! command -v gitleaks >/dev/null; then
+  echo 'Install Gitleaks v8.30.1 or newer. See SECURITY.md.' >&2
+  exit 1
+fi
+if [ ! -d node_modules ]; then
+  echo 'Run npm ci --ignore-scripts before committing.' >&2
+  exit 1
+fi
+stage=$(mktemp -d "${TMPDIR:-/tmp}/flow-index.XXXXXXXX")
+trap 'rm -rf -- "$stage"' EXIT
+git checkout-index --all --prefix="$stage/"
+gitleaks dir --redact --no-banner "$stage"
+git diff --cached --check
+ignored=$(git --work-tree="$stage" ls-files --cached --ignored --exclude-per-directory=.gitignore)
+if [ -n "$ignored" ]; then
+  echo 'Remove ignored files from the index before committing.' >&2
+  exit 1
+fi
+ln -s "$PWD/node_modules" "$stage/node_modules"
+cd "$stage"
+unset LFM3_TEST_PORT D1_TEST_PORT
+export GOTOOLCHAIN=local npm_config_offline=true
+npm run check

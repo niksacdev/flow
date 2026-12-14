@@ -1,0 +1,328 @@
+svg.dayleaf-charm,
+.voice-dock .voice-controls button svg.dayleaf-charm {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.dayleaf-charm {
+  --ch-glow: #ef8f9c25;
+  filter: drop-shadow(0 7px 11px var(--ch-glow));
+  transition: filter 0.13s ease-out;
+}
+.dayleaf-charm[data-charm='star'] {
+  --ch-glow: #fbbe6124;
+}
+.dayleaf-charm[data-charm='planet'] {
+  --ch-glow: #ad92ec2f;
+}
+.dayleaf-charm[data-charm='jelly'] {
+  --ch-glow: #86dfb529;
+}
+.dayleaf-charm[data-charm='wave'] {
+  --ch-glow: #7fc9ef2b;
+}
+.ch-flower,
+.ch-hop,
+.ch-swim,
+.ch-tumble,
+.ch-wave {
+  transform-origin: 120px 120px;
+}
+.ch-flower {
+  animation: ch-turn 6s ease-in-out infinite alternate;
+}
+.ch-petal {
+  animation: ch-open 5.6s ease-in-out infinite;
+}
+.ch-hop {
+  animation: ch-gold-float 7.6s ease-in-out infinite;
+}
+.ch-swim {
+  animation: ch-swim 6s ease-in-out infinite;
+}
+.ch-arm {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: ch-flow 3.3s ease-in-out alternate infinite;
+}
+.ch-bubble {
+  animation: ch-bubble 5s ease-out infinite;
+}
+.ch-tumble {
+  animation: ch-rock 8s ease-in-out infinite alternate;
+}
+.ch-clouds {
+  animation: ch-band 5.5s ease-in-out infinite alternate;
+}
+.ch-luna {
+  transform-origin: 120px 120px;
+  animation: ch-luna 8s ease-in-out alternate infinite;
+}
+.ch-foam {
+  transform-origin: 120px 85px;
+  animation: ch-break 4s ease-in-out alternate infinite;
+}
+@keyframes ch-break {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(3deg) translateY(1px);
+  }
+}
+.ch-wave {
+  animation: ch-wave 8s ease-in-out infinite alternate;
+}
+@keyframes ch-turn {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+@keyframes ch-open {
+  0%,
+  100% {
+    transform: scale(0.99, 0.976);
+  }
+  50% {
+    transform: scale(1.012, 1.018);
+  }
+}
+@keyframes ch-gold-float {
+  0%,
+  100% {
+    transform: translateY(2px) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(3deg);
+  }
+}
+@keyframes ch-swim {
+  0%,
+  100% {
+    transform: translateY(4px) rotate(2deg);
+  }
+  23% {
+    transform: translateY(4px) scale(1.01, 0.99);
+  }
+  48% {
+    transform: translateY(-4px) rotate(-2deg) scale(0.995, 1.01);
+  }
+}
+@keyframes ch-flow {
+  from {
+    transform: skewX(-5deg) scaleY(0.95);
+  }
+  to {
+    transform: skewX(6deg) scaleY(1.04);
+  }
+}
+@keyframes ch-bubble {
+  0% {
+    transform: translate(-3px, 41px);
+    opacity: 0;
+  }
+  34% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(7px, -56px);
+    opacity: 0;
+  }
+}
+@keyframes ch-rock {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+@keyframes ch-band {
+  from {
+    transform: translateX(-5px);
+  }
+  to {
+    transform: translateX(5px);
+  }
+}
+@keyframes ch-luna {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(17deg);
+  }
+}
+@keyframes ch-wave {
+  from {
+    transform: translateY(-3px) rotate(-3deg) scale(0.99);
+  }
+  to {
+    transform: translateY(3px) rotate(3deg) scale(1.01);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  svg.dayleaf-charm,
+  svg.dayleaf-charm * {
+    animation: none;
+    transition: none;
+  }
+  svg.dayleaf-charm {
+    filter: drop-shadow(0 7px 11px var(--ch-glow));
+  }
+}
+
+.ch-lid,
+.ch-happy-lid {
+  opacity: 0;
+}
+.ch-eye {
+  transform-box: fill-box;
+}
+
+/* Clip the eye instead of shrinking a pupil. Both lids share the same clock.
+   An ordinary blink lasts about 190 ms, with a slightly slower reopening. */
+@keyframes ch-blink {
+  0%,
+  2.55%,
+  100% {
+    clip-path: inset(-10% -15% -10% -15%);
+  }
+  1%,
+  1.4% {
+    clip-path: inset(59% -15% 42% -15%);
+  }
+}
+@keyframes ch-close {
+  0%,
+  .64%,
+  2.1%,
+  100% {
+    opacity: 0;
+  }
+  .96%,
+  1.54% {
+    opacity: 1;
+  }
+}
+@keyframes ch-grin {
+  0%,
+  8%,
+  67%,
+  100% {
+    clip-path: inset(-10% -15% -10% -15%);
+  }
+  18%,
+  53% {
+    clip-path: inset(54% -15% 47% -15%);
+  }
+}
+@keyframes ch-arc {
+  0%,
+  13%,
+  62%,
+  100% {
+    opacity: 0;
+  }
+  18%,
+  53% {
+    opacity: 1;
+  }
+}
+@keyframes ch-rest-lid {
+  from,
+  to {
+    opacity: 0;
+  }
+}
+@keyframes ch-nod {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  24% {
+    transform: translateY(3.8%) rotate(2deg);
+  }
+  61% {
+    transform: translateY(-1.8%) rotate(-1deg);
+  }
+}
+@keyframes ch-say {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-1.4%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dayleaf-charm .ch-eye {
+    animation: ch-blink 7.6s ease-in-out var(--blink-start, 2.65s) infinite;
+  }
+  .dayleaf-charm .ch-lid {
+    animation: ch-close 7.6s ease-in-out var(--blink-start, 2.65s) infinite;
+  }
+  .dayleaf-charm[data-charm='star'] {
+    --blink-start: 3.05s;
+  }
+  .dayleaf-charm[data-charm='jelly'] {
+    --blink-start: 2.25s;
+  }
+  .dayleaf-charm[data-charm='planet'] {
+    --blink-start: 2.85s;
+  }
+  .dayleaf-charm[data-charm='wave'] {
+    --blink-start: 2.45s;
+  }
+  .ch-pose {
+    transform-origin: 50% 72%;
+    transition: transform 420ms cubic-bezier(0.24, 0.64, 0.28, 1);
+  }
+  .aura[data-expression='attentive'] .ch-pose {
+    transform: translateY(-1.7%) rotate(-5deg);
+  }
+  .aura[data-expression='focused'] .ch-pose {
+    transform: translateY(1.7%) rotate(2deg);
+  }
+  .aura[data-expression='curious'] .ch-pose {
+    transform: rotate(4.5deg);
+  }
+  .aura[data-expression='speaking'] .ch-pose {
+    animation: ch-say 1.05s ease-in-out alternate infinite;
+  }
+  .aura[data-expression='pleased'] .ch-pose {
+    animation: ch-nod 830ms ease-in-out;
+  }
+  /* The idle clocks survive a state change. Give the nod priority on both
+     layers, even if a normal blink was due as the results arrived. */
+  .aura[data-expression='pleased'] .ch-eye {
+    animation:
+      ch-blink 7.6s ease-in-out var(--blink-start, 2.65s) infinite,
+      ch-grin 830ms ease-in-out;
+  }
+  .aura[data-expression='pleased'] .ch-happy-lid {
+    animation: ch-arc 830ms ease-in-out;
+  }
+  .aura[data-expression='pleased'] .ch-lid {
+    animation:
+      ch-close 7.6s ease-in-out var(--blink-start, 2.65s) infinite,
+      ch-rest-lid 830ms;
+  }
+  /* One moving preview. The editor dock and the other choices stay quiet. */
+  .charm-choices label:not(.picked) .dayleaf-charm *,
+  .aura.mini .dayleaf-charm *,
+  .aura[data-expression='steady'] .dayleaf-charm * {
+    animation: none;
+  }
+}
+.still .aura .ch-pose,
+.aura.mini .ch-pose {
+  transform: none;
+  animation: none;
+  transition: none;
+}

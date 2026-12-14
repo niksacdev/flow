@@ -1,0 +1,311 @@
+dialog.hl-publish {
+  --accent: #20765e;
+  --stroke: #e4e6e1;
+  --muted: #6a736d;
+  width: min(560px, calc(100vw - 28px));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(34, 54, 48, 0.12);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  color: #222e29;
+  box-shadow:
+    0 20px 96px #101b1933,
+    0 4px 14px #101b190d;
+  font:
+    14px/1.45 'Inter Variable',
+    Inter,
+    sans-serif;
+  text-align: left;
+}
+.hl-publish::backdrop {
+  background: rgba(24, 35, 32, 0.26);
+  backdrop-filter: blur(3px);
+}
+.hl-publish *,
+.hl-publish *::before,
+.hl-publish *::after {
+  box-sizing: border-box;
+}
+.hl-publish-wrap {
+  display: flex;
+  flex-direction: column;
+  max-height: min(810px, calc(100dvh - 48px));
+}
+.hl-publish header,
+.hl-publish footer {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 24px;
+}
+.hl-publish header h2 {
+  font:
+    620 19px/1.4 'Inter Variable',
+    Inter,
+    sans-serif;
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+.hl-publish button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 540;
+  background: transparent;
+  white-space: nowrap;
+  color: #5a665e;
+  cursor: pointer;
+}
+.hl-publish button:hover {
+  background: #e7ede9;
+  color: #1b4437;
+}
+.hl-publish button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.hl-publish :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.hl-publish-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+.hl-publish-scroll {
+  overflow-y: auto;
+  padding: 3px 24px 24px;
+  overscroll-behavior: contain;
+}
+.hl-publish-modes {
+  display: flex;
+  background: #f1f3f0;
+  border-radius: 10px;
+  padding: 4px;
+  gap: 3px;
+}
+.hl-publish-modes button {
+  flex: 1;
+  min-height: 36px;
+}
+.hl-publish-modes button[aria-pressed='true'] {
+  background: #fff;
+  color: #145640;
+  box-shadow: 0 1px 4px #28362c1c;
+}
+.hl-publish .hl-publish-hint,
+.hl-publish-options p {
+  margin: 12px 0 16px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.hl-publish-fields {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.hl-publish-fields label,
+.hl-publish-caption {
+  display: block;
+  min-width: 0;
+  flex: 1;
+  font-size: 12px;
+  font-weight: 560;
+  color: #555f58;
+}
+.hl-publish-fields input {
+  display: block;
+  width: 100%;
+  height: 38px;
+  margin-top: 6px;
+  padding: 0 10px;
+  border: 1px solid #daddd7;
+  border-radius: 8px;
+  color: #202e26;
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 420;
+}
+.hl-publish-fields .hl-publish-icon {
+  border: 1px solid var(--stroke);
+  height: 38px;
+  width: 38px;
+}
+.hl-publish-date label:first-child {
+  flex: 0 0 155px;
+}
+.hl-publish-options {
+  margin: 16px 0;
+  padding: 0 12px;
+  border-radius: 9px;
+  background: #edf6f1;
+  font-size: 13px;
+  color: #275943;
+}
+.hl-publish-options summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 0;
+  cursor: pointer;
+  font-weight: 520;
+  list-style: none;
+}
+.hl-publish-options summary::-webkit-details-marker {
+  display: none;
+}
+.hl-publish-options summary svg:last-child {
+  margin-left: auto;
+}
+.hl-publish-options[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.hl-publish-options p {
+  margin: 0 0 12px;
+  color: #496759;
+}
+.hl-publish-options div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding-bottom: 16px;
+}
+.hl-publish-options label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+.hl-publish-options input {
+  margin: 0;
+  width: 15px;
+  height: 15px;
+  accent-color: var(--accent);
+}
+.hl-publish-preview {
+  margin-top: 7px;
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+  padding: 20px;
+  background: #fbfcfa;
+  font:
+    15px/1.7 Lora,
+    Georgia,
+    serif;
+  color: #303830;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+  user-select: text;
+}
+.hl-publish-preview > :first-child {
+  margin-top: 0;
+}
+.hl-publish-preview > :last-child {
+  margin-bottom: 0;
+}
+.hl-publish-preview :is(h1, h2, h3, h4, h5, h6) {
+  font-family: Lora, Georgia, serif;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.hl-publish-preview :is(ul, ol) {
+  padding-left: 24px;
+}
+.hl-publish-preview pre {
+  white-space: pre-wrap;
+}
+.hl-publish-preview blockquote {
+  margin-left: 0;
+  padding-left: 14px;
+  border-left: 3px solid #a8c5b6;
+}
+.hl-publish-preview a {
+  color: var(--accent);
+  cursor: text;
+  text-decoration: underline;
+}
+.hl-publish footer {
+  border-top: 1px solid var(--stroke);
+  font-size: 12px;
+  color: var(--muted);
+}
+.hl-publish .hl-publish-error {
+  color: #a14129;
+}
+.hl-publish .hl-publish-action {
+  background: var(--accent);
+  color: white;
+  padding: 11px 16px;
+}
+.hl-publish .hl-publish-action:hover {
+  background: #155944;
+  color: white;
+}
+@media (max-width: 480px) {
+  .hl-publish header,
+  .hl-publish footer {
+    padding: 14px 16px;
+  }
+  .hl-publish-scroll {
+    padding: 3px 16px 16px;
+  }
+  .hl-publish-date {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hl-publish-fields input {
+    font-size: 16px;
+  }
+  .hl-publish .hl-publish-action {
+    padding-inline: 11px;
+  }
+  .hl-publish-modes button {
+    gap: 5px;
+    font-size: 12px;
+  }
+  .hl-publish-preview {
+    padding: 14px;
+  }
+}
+.hl-publish .hl-publish-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.hl-publish-caption button {
+  font-size: 12px;
+  color: var(--accent);
+  padding: 4px 8px;
+}
+.hl-publish textarea {
+  box-sizing: border-box;
+  width: 100%;
+  resize: vertical;
+  margin-top: 7px;
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+  padding: 14px;
+  background: #fbfcfa;
+  color: #303830;
+  min-height: 140px;
+  font:
+    14px/1.55 'Inter Variable',
+    Inter,
+    sans-serif;
+}
