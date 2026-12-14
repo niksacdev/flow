@@ -101,8 +101,9 @@ try {
   await editor.press('ControlOrMeta+Alt+2')
   await editor.press('Enter')
   await page.keyboard.insertText(commitment)
-  await editor.press('Control+Home')
-  await editor.press('Shift+End')
+  // Select the heading itself. Home and End depend on the OS keymap and
+  // visual line layout, neither of which is part of the panel behavior.
+  await editor.getByRole('heading', { name: heading, exact: true }).selectText()
   assert.equal(await selection(), heading)
   const before = await editor.innerHTML()
   await command('show outline and tasks')
